@@ -33,3 +33,7 @@ data/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+
+# Figures are generated locally
+figures/
+Rplots.pdf

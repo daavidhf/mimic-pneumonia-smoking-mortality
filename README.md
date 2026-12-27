@@ -1,6 +1,6 @@
 # Smoking Status and Mortality in Pneumonia Admissions (MIMIC-III)
 
-Is smoking associated with mortality among adults admitted to hospital with pneumonia? An
+Is smoking associated with mortality among patients admitted to hospital with pneumonia? An
 observational study that combines diagnostic codes with free-text discharge summaries.
 
 Three-person team project for the **Electronic Health Records** course, MSc in Health Data Science (URV).
@@ -10,19 +10,23 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 - **Cohort:** 1,098 admissions with pneumonia as primary diagnosis (ICD-9 480–486).
 - **Exposure:** 563 admissions classified as smokers. Regex on discharge summaries added 409 of
   them, which diagnostic codes alone would have missed.
-- **Outcome:** no significant association with in-hospital or 30-day mortality after adjusting for
+- **Outcome:** no significant association with death in hospital or within 30 days of discharge after adjusting for
   age and sex (OR 0.75, 95% CI 0.56–1.01).
 
 ## Methods
 
-1. **Cohort selection** (SQL): adult admissions with a primary ICD-9 code for pneumonia.
+1. **Cohort selection** (SQL): admissions with a primary ICD-9 code for pneumonia (480–486).
 2. **Smoking status**: diagnostic codes combined with regex on discharge summaries.
 3. **Analysis** (R): logistic regression adjusted for age and sex.
 
 ## Limitations
 
 - **Residual confounding:** the model adjusts only for age and sex.
-- **Misclassification:** smoking status depends on what was coded or written in the notes.
+- **Misclassification:** smoking status depends on what was coded or written in the notes. Tested on
+  invented sentences, the regex misses keywords directly followed by punctuation ("current smoker,"),
+  counts "never smoker drinks socially" as a smoker, and reads only the first mention in each note.
+- **Former smokers** (ICD-9 V15.82) are grouped with current smokers.
+- **Repeated admissions** of the same patient are treated as independent, and there is no explicit age filter.
 
 A natural next step is LLM-based extraction from the notes, validated against manual annotation.
 Under the data licence, that calls for a model run locally.
@@ -56,6 +60,15 @@ The R code reads the MySQL connection settings from environment variables (port 
 | `MIMIC_DB` | Name of the MIMIC-III database |
 
 `.Renviron` is listed in `.gitignore`, so credentials stay on your machine.
+
+## Running the code
+
+```bash
+# install.packages(c("dplyr", "tidyr", "tibble", "lubridate", "stringr", "ggplot2", "scales", "RMariaDB"))
+Rscript code/smoking_mortality_analysis.R
+```
+
+The three figures are saved in `figures/`. Run it from the repository root.
 
 ## References
 

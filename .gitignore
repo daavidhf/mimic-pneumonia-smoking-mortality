@@ -1,0 +1,35 @@
+# MIMIC-III is credentialed-access data: nothing derived at patient level goes in this repository.
+data/
+*.csv
+*.csv.gz
+*.tsv
+*.parquet
+*.feather
+*.rds
+*.RData
+*.rda
+*.db
+*.sqlite
+*.duckdb
+*.dump
+*.xlsx
+
+# Rendered documents and notebooks can embed query results and note text
+*.ipynb
+*.html
+*.pdf
+*.docx
+*_files/
+*_cache/
+
+# Credentials
+.env
+.Renviron
+.pgpass
+
+# Local files
+.Rhistory
+.Rproj.user/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

@@ -16,6 +16,7 @@ data/
 
 # Rendered documents and notebooks can embed query results and note text
 *.ipynb
+!notebooks/smoking_mortality_analysis.ipynb
 *.html
 *.pdf
 *.docx

@@ -50,7 +50,7 @@ sentences in `tests/synthetic_notes.R`.
 ## Database connection
 
 The R code reads the MySQL connection settings from environment variables (port 3306). Copy
-`.Renviron.example` to `.Renviron`, fill in the values and restart R from the folder that contains it:
+`.Renviron.example` to `.Renviron` and fill in the values. The notebook loads it from the repository root:
 
 | Variable | Value |
 |---|---|
@@ -65,10 +65,16 @@ The R code reads the MySQL connection settings from environment variables (port 
 
 ```bash
 # install.packages(c("dplyr", "tidyr", "tibble", "lubridate", "stringr", "ggplot2", "scales", "RMariaDB"))
-Rscript code/smoking_mortality_analysis.R
+jupyter notebook notebooks/smoking_mortality_analysis.ipynb   # needs the R kernel (IRkernel)
 ```
 
-The three figures are saved in `figures/`. Run it from the repository root.
+The notebook is published without outputs, because they can contain patient data. Clear them again before every commit:
+
+```bash
+jupyter nbconvert --clear-output --inplace notebooks/smoking_mortality_analysis.ipynb
+```
+
+The three figures are saved in `notebooks/figures/`.
 
 ## References
 

@@ -1,0 +1,5 @@
+# Copy to .Renviron, fill in your own values and restart R. Never commit .Renviron.
+MIMIC_USER=
+MIMIC_PASSWORD=
+MIMIC_HOST=
+MIMIC_DB=

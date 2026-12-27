@@ -43,6 +43,20 @@ The [open 100-patient demo](https://www.physionet.org/content/mimiciii-demo/1.4/
 structured queries, but it has no clinical notes. For the text-mining step, use the invented
 sentences in `tests/synthetic_notes.R`.
 
+## Database connection
+
+The R code reads the MySQL connection settings from environment variables (port 3306). Copy
+`.Renviron.example` to `.Renviron`, fill in the values and restart R from the folder that contains it:
+
+| Variable | Value |
+|---|---|
+| `MIMIC_USER` | Database user |
+| `MIMIC_PASSWORD` | Database password |
+| `MIMIC_HOST` | Server address |
+| `MIMIC_DB` | Name of the MIMIC-III database |
+
+`.Renviron` is listed in `.gitignore`, so credentials stay on your machine.
+
 ## References
 
 - Johnson, A., Pollard, T., & Mark, R. (2016). *MIMIC-III Clinical Database* (version 1.4). PhysioNet. https://doi.org/10.13026/C2XW26

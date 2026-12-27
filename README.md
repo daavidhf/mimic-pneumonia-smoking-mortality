@@ -7,8 +7,10 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 
 ## Key results
 
-> These figures come from the previous version of the smoking-status rules. They are being recalculated
-> with the corrected version.
+> These are the results of the original course project, obtained with
+> [this version of the code](https://github.com/daavidhf/mimic-pneumonia-smoking-mortality/blob/dfc2a0e499acdfb95771a24a8f8a896549022cbb/notebooks/smoking_mortality_analysis.ipynb).
+> The smoking-status rules and the handling of deaths on the day of admission were corrected afterwards.
+> The corrected code has been tested on invented data but not re-run on MIMIC-III, so these figures may change.
 
 - **Cohort:** 1,098 admissions with pneumonia as primary diagnosis (ICD-9 480–486).
 - **Exposure:** 563 admissions classified as smokers. Regex on discharge summaries added 409 of

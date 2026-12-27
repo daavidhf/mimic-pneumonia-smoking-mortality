@@ -7,6 +7,9 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 
 ## Key results
 
+> These figures come from the previous version of the smoking-status rules. They are being recalculated
+> with the corrected version.
+
 - **Cohort:** 1,098 admissions with pneumonia as primary diagnosis (ICD-9 480–486).
 - **Exposure:** 563 admissions classified as smokers. Regex on discharge summaries added 409 of
   them, which diagnostic codes alone would have missed.
@@ -16,15 +19,15 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 ## Methods
 
 1. **Cohort selection** (SQL): admissions with a primary ICD-9 code for pneumonia (480–486).
-2. **Smoking status**: diagnostic codes combined with regex on discharge summaries.
+2. **Smoking status**: diagnostic codes combined with regex on discharge summaries,
+   ignoring negated mentions and relatives (`R/smoking_status.R`).
 3. **Analysis** (R): logistic regression adjusted for age and sex.
 
 ## Limitations
 
 - **Residual confounding:** the model adjusts only for age and sex.
-- **Misclassification:** smoking status depends on what was coded or written in the notes. Tested on
-  invented sentences, the regex misses keywords directly followed by punctuation ("current smoker,"),
-  counts "never smoker drinks socially" as a smoker, and reads only the first mention in each note.
+- **Misclassification:** smoking status depends on what was coded or written in the notes. The regex
+  rules pass the tests on invented sentences, but have not been validated against manual annotation.
 - **Former smokers** (ICD-9 V15.82) are grouped with current smokers.
 - **Repeated admissions** of the same patient are treated as independent, and there is no explicit age filter.
 
@@ -64,7 +67,7 @@ The R code reads the MySQL connection settings from environment variables (port 
 ## Running the code
 
 ```bash
-# install.packages(c("dplyr", "tidyr", "tibble", "lubridate", "stringr", "ggplot2", "scales", "RMariaDB"))
+# install.packages(c("dplyr", "tidyr", "tibble", "stringr", "ggplot2", "scales", "RMariaDB"))
 jupyter notebook notebooks/smoking_mortality_analysis.ipynb   # needs the R kernel (IRkernel)
 ```
 
@@ -72,6 +75,12 @@ The notebook is published without outputs, because they can contain patient data
 
 ```bash
 jupyter nbconvert --clear-output --inplace notebooks/smoking_mortality_analysis.ipynb
+```
+
+The rules can be tested without MIMIC-III access:
+
+```bash
+Rscript tests/test_smoking_status.R
 ```
 
 The three figures are saved in `notebooks/figures/`.

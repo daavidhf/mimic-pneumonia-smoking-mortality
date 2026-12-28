@@ -1,22 +1,22 @@
-# Smoking Status and Mortality in Pneumonia Admissions (MIMIC-III)
+# Smoking status and mortality in pneumonia admissions (MIMIC-III)
 
-Is smoking associated with mortality among patients admitted to hospital with pneumonia? An
-observational study that combines diagnostic codes with free-text discharge summaries.
+Is smoking associated with mortality among patients admitted to hospital with pneumonia? We
+studied it in MIMIC-III, finding the smokers through diagnostic codes and the text of discharge summaries.
 
-Three-person team project for the **Electronic Health Records** course, MSc in Health Data Science (URV).
+It was a project by three students for the **Electronic Health Records** course (MSc in Health Data Science, URV).
 
-## Key results
+## Results
 
-> These are the results of the original course project, obtained with
-> [this version of the code](https://github.com/daavidhf/mimic-pneumonia-smoking-mortality/blob/dfc2a0e499acdfb95771a24a8f8a896549022cbb/notebooks/smoking_mortality_analysis.ipynb).
-> The smoking-status rules and the handling of deaths on the day of admission were corrected afterwards.
-> The corrected code has been tested on invented data but not re-run on MIMIC-III, so these figures may change.
+We found no significant association between smoking and death in hospital or within 30 days of discharge, after adjusting
+for age and sex (OR 0.75, 95% CI 0.56–1.01).
 
-- **Cohort:** 1,098 admissions with pneumonia as primary diagnosis (ICD-9 480–486).
-- **Exposure:** 563 admissions classified as smokers. Regex on discharge summaries added 409 of
-  them, which diagnostic codes alone would have missed.
-- **Outcome:** no significant association with death in hospital or within 30 days of discharge after adjusting for
-  age and sex (OR 0.75, 95% CI 0.56–1.01).
+The cohort has 1,098 admissions with pneumonia as primary diagnosis (ICD-9 480–486), and 563 of them were classified as
+smokers. Diagnostic codes alone would have missed 409 of those, which we only found by searching the discharge summaries.
+
+**These figures may change.** They were obtained with
+[the original version of the code](https://github.com/daavidhf/mimic-pneumonia-smoking-mortality/blob/dfc2a0e499acdfb95771a24a8f8a896549022cbb/notebooks/smoking_mortality_analysis.ipynb).
+The smoking-status rules and the handling of deaths on the day of admission were corrected afterwards. The corrected code
+has been tested on invented data but not re-run on MIMIC-III.
 
 ## Methods
 
@@ -27,14 +27,14 @@ Three-person team project for the **Electronic Health Records** course, MSc in H
 
 ## Limitations
 
-- **Residual confounding:** the model adjusts only for age and sex.
-- **Misclassification:** smoking status depends on what was coded or written in the notes. The regex
-  rules pass the tests on invented sentences, but have not been validated against manual annotation.
-- **Former smokers** (ICD-9 V15.82) are grouped with current smokers.
-- **Repeated admissions** of the same patient are treated as independent, and there is no explicit age filter.
+- The model adjusts only for age and sex, so residual confounding is likely.
+- Smoking status depends on what was coded or written in the notes. The regex rules pass the tests on invented sentences,
+  but have not been validated against manual annotation.
+- Former smokers (ICD-9 V15.82) are grouped with current smokers.
+- Repeated admissions of the same patient are treated as independent, and there is no explicit age filter.
 
-A natural next step is LLM-based extraction from the notes, validated against manual annotation.
-Under the data licence, that calls for a model run locally.
+The next thing to try is extracting smoking status with an LLM and checking it against manual annotation. Because of the
+data licence, the model would have to run locally.
 
 ## Data access
 
